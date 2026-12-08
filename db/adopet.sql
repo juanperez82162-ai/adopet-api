@@ -160,7 +160,7 @@ INSERT INTO razas (especie_id, nombre) VALUES
 INSERT INTO mascotas (nombre, raza_id, sexo, tamanio, edad_meses, compatible_ninos, compatible_otras_mascotas,
                       tiene_necesidades_especiales, descripcion_necesidades, estado, fecha_ingreso, fecha_salida) VALUES
     ('Firulais', 1,  'MACHO',  'MEDIANO', 36, TRUE,  TRUE,  FALSE, NULL,                                'DISPONIBLE',     '2026-06-10', NULL),
-    ('Luna',     11, 'HEMBRA', 'PEQUENO', 18, TRUE,  FALSE, FALSE, NULL,                                'DISPONIBLE',     '2026-08-02', NULL),
+    ('Luna',     11, 'HEMBRA', 'PEQUENO', 18, TRUE,  FALSE, FALSE, NULL,                                'EN_PROCESO',     '2026-08-02', NULL),
     ('Rocky',    6,  'MACHO',  'GRANDE',  48, FALSE, FALSE, FALSE, NULL,                                'DISPONIBLE',     '2026-05-21', NULL),
     ('Michi',    13, 'HEMBRA', 'PEQUENO', 10, TRUE,  TRUE,  FALSE, NULL,                                'DISPONIBLE',     '2026-09-15', NULL),
     ('Tom',      15, 'MACHO',  'PEQUENO', 60, TRUE,  TRUE,  TRUE,  'Diabetico, requiere insulina diaria', 'EN_TRATAMIENTO', '2026-07-01', NULL),
