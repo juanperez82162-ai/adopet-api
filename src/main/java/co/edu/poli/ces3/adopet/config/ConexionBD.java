@@ -10,6 +10,16 @@ public final class ConexionBD {
     private static final String USUARIO_PREDETERMINADO = "adopet";
     private static final String CLAVE_PREDETERMINADA = "adopet123";
 
+    // Carga el driver de PostgreSQL una sola vez.
+    // En Tomcat es necesario: si no, aparece "No suitable driver".
+    static {
+        try {
+            Class.forName("org.postgresql.Driver");
+        } catch (ClassNotFoundException e) {
+            throw new IllegalStateException("No se encontró el driver de PostgreSQL", e);
+        }
+    }
+
     private ConexionBD() {
     }
 
