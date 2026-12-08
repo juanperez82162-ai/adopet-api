@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:16
+    container_name: adopet-db
+    environment:
+      POSTGRES_DB: adopet
+      POSTGRES_USER: adopet
+      POSTGRES_PASSWORD: adopet123
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./db:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U adopet -d adopet"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: .
+    container_name: adopet-api
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/adopet
+      DB_USER: adopet
+      DB_PASSWORD: adopet123
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
